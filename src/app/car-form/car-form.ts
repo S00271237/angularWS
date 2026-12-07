@@ -5,6 +5,8 @@ import { FormBuilder } from '@angular/forms';
 import { CarService } from '../features/cars/services/car.service';
 import { Car, CreateCarDto } from '../features/cars/models/car.model';
 import { Router, RouterLink } from '@angular/router';
+import { signal } from '@angular/core';
+import {CreateCarDto} from '../features/cars/models/car.model';
 
 @Component({
   selector: 'app-car-form',
@@ -13,8 +15,11 @@ import { Router, RouterLink } from '@angular/router';
   styleUrl: './car-form.scss',
 })
 export class CarForm {
-     private formBuilder = inject(FormBuilder);
-     private router = inject(Router)
+    private formBuilder = inject(FormBuilder);
+    private router = inject(Router)
+    saving = signal(false);
+    saveError = signal<string | null>(null);
+
 
    carForm = this.formBuilder.nonNullable.group({
      make: ['', Validators.required],
@@ -25,29 +30,24 @@ export class CarForm {
 
    carService = new CarService
 
-onSubmit(): void {
+  onSubmit(): void {
 
-  const { make, model, year } = this.carForm.getRawValue();
-  const newCar: CreateCarDto = { make, model, year: year ?? undefined };
-      
-      console.log('Submitted Car:', newCar);
 
-      this.carService.addCar(newCar).subscribe({
-        next: (response) => {
-          console.log('Car added successfully:', response);
-          this.router.navigate(['/cars']); 
-        },
-        error: (error) => {
-          console.error('Error adding car:', error);
+    const { make, model, year } = this.carForm.getRawValue();
+    const newCar: CreateCarDto = { make, model, year: year ?? undefined };
 
-        }
-        
-      });
-            this.router.navigate(['/cars']); 
-      
-    }
+    this.saving.set(true);
+    this.saveError.set(null);
+
+    this.carService.addCar(newCar).subscribe({
+      next: (response) => {
+        console.log('Car added successfully:', response);
+        this.router.navigate(['/cars']);
+      },
+    error: (err: Error) => {
+      this.saveError.set(err.message);
+      this.saving.set(false);
+    },
+    });
   }
-
-
-
-
+}
