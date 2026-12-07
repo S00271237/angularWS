@@ -13,6 +13,7 @@ import { MatCardModule } from '@angular/material/card';
 import {MatProgressBarModule} from '@angular/material/progress-bar';
 import { Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { AuthCustomService } from '../core/auth/auth-custom.service';
 
 
 @Component({
@@ -28,6 +29,8 @@ export class CarDetails {
 
   private readonly router = inject(Router);
 
+    private authService = inject(AuthCustomService);
+    isAuthenicated = this.authService.isAuthenticated;
 
   readonly id = input.required<string>();
 
