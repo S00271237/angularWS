@@ -1,0 +1,62 @@
+<form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="car-form">
+  <h2>Car Details Form</h2>
+
+  @if (saving()) {
+  <mat-progress-bar mode="buffer" />
+  }
+
+<!-- name Field -->
+<mat-form-field appearance="outline">
+  <mat-label>name</mat-label>
+  <input matInput formControlName="name" placeholder="john smith" />
+  @if (registerForm.controls.name.hasError('required')) {
+    <mat-error>name is required</mat-error>
+  } @else if (registerForm.controls.name.hasError('blank')) {
+    <mat-error>name cannot be only spaces</mat-error>
+  } @else if (registerForm.controls.name.hasError('maxlength')) {
+    <mat-error>name must be 30 characters or fewer</mat-error>
+  } 
+</mat-form-field>
+
+  <!-- email Field -->
+  <mat-form-field appearance="outline">
+    <mat-label>email</mat-label>
+    <input matInput formControlName="email" placeholder="john@email.ie" />  
+    @if (registerForm.controls.email.hasError('required')) {
+    <mat-error>name is required</mat-error>
+  } @else if (registerForm.controls.email.hasError('blank')) {
+    <mat-error>name cannot be only spaces</mat-error>
+  } @else if (registerForm.controls.email.hasError('maxlength')) {
+    <mat-error>name must be 30 characters or fewer</mat-error>
+  } 
+  </mat-form-field>
+
+  <!-- password Field -->
+<mat-form-field appearance="outline">
+  <mat-label>Password</mat-label>
+  <input matInput formControlName="password" placeholder="epicpassword" />
+  @if (registerForm.controls.password.hasError('required')) {
+    <mat-error>Make is required</mat-error>
+  } @else if (registerForm.controls.password.hasError('blank')) {
+    <mat-error>Make cannot be only spaces</mat-error>
+  } 
+</mat-form-field>
+
+  <!-- Action Buttons -->
+@if (saveError(); as message) { <p role="alert">{{ message }}</p> }
+  <div class="button-group">
+    <button matButton="filled" type="submit" [disabled]="saving()">
+      {{ saving() ? 'Saving...' : 'Save car' }}
+    </button>
+    <a [routerLink]="['/cars']" matButton="outlined">Cancel</a>
+
+  </div>
+
+
+  <!-- Make Error Messages -->
+
+
+
+
+</form>
+
